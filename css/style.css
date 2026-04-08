@@ -1,0 +1,155 @@
+/* css/style.css */
+
+/* Menggunakan font yang lebih solid dan tajam */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;600&display=swap');
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    margin: 0;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+.main-card {
+    width: 100%;
+    max-width: 700px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Judul Utama - Diperhalus agar tidak pecah */
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    color: #00d2ff;
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* Kotak Judul per Section */
+.section-box h2 {
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.media-content {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    /* Menghaluskan perubahan di container */
+    transition: background 0.3s ease;
+}
+
+/* --- EFEK HOVER SUPER SMOOTH --- */
+
+/* Base style untuk media agar transisi aura halus */
+.profile-img, video, audio {
+    /* Menggunakan cubic-bezier untuk gerakan yang lebih organik */
+    transition: 
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+        border-color 0.4s ease;
+}
+
+/* Foto Profil */
+.profile-img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 210, 255, 0.3);
+}
+
+.profile-img:hover {
+    transform: scale(1.03);
+    border-color: #00d2ff;
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.7);
+}
+
+/* --- PERBAIKAN BAGIAN VIDEO --- */
+
+/* Base style Video agar garis pinggirnya BIRU tipis saat normal */
+video {
+    width: 100%;
+    max-width: 320px; /* Sedikit disesuaikan agar proporsional */
+    border-radius: 12px;
+    background-color: #000;
+    
+    /* GANTI INI: Dari abu-abu menjadi biru transparan (Neon OFF) */
+    border: 2px solid rgba(0, 210, 255, 0.3); 
+    
+    /* Transisi smooth tetap dipertahankan */
+    transition: 
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+        border-color 0.4s ease;
+}
+
+/* Efek Hover Video (Neon ON + Aura) */
+video:hover {
+    transform: translateY(-8px); /* Melayang pelan */
+    
+    /* Garis neon menyala cerah penuh */
+    border-color: #00d2ff; 
+    
+    /* Aura biru menyebar smooth */
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.7); 
+}
+
+/* Container pembungkus audio agar bisa ada garis neon */
+.audio-wrapper {
+    width: 100%;
+    max-width: 500px;
+    padding: 5px;
+    border-radius: 50px; /* Membuat bentuk oval sempurna */
+    border: 2px solid rgba(0, 210, 255, 0.2); /* Garis neon tipis saat normal */
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+}
+
+/* Efek saat kursor diarahkan ke area audio */
+.audio-wrapper:hover {
+    transform: scale(1.02);
+    border-color: #00d2ff; /* Garis neon menyala cerah */
+    box-shadow: 0 0 35px rgba(0, 210, 255, 0.7); /* Aura biru menyebar */
+}
+
+/* Styling internal audio player agar menyatu dengan wrapper */
+audio {
+    width: 100%;
+    height: 45px;
+    filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+    outline: none;
+}
+
+/* Responsif untuk Mobile */
+@media (max-width: 480px) {
+    header h1 { font-size: 1.6rem; letter-spacing: 3px; }
+    .profile-img { width: 100%; height: auto; }
+}
